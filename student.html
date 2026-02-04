@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard - MathVidya</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --dark: #1e293b;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            margin: 0;
+            background: #f8fafc;
+        }
+
+        .sidebar {
+            width: 250px;
+            background: white;
+            height: 100vh;
+            position: fixed;
+            padding: 2rem;
+            box-shadow: 2px 0 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .main-content {
+            margin-left: 250px;
+            padding: 2rem;
+        }
+
+        .card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            margin-bottom: 2rem;
+        }
+
+        h2 {
+            color: var(--dark);
+        }
+
+        .nav-link {
+            display: block;
+            padding: 10px;
+            color: #64748b;
+            text-decoration: none;
+            border-radius: 6px;
+            margin-bottom: 5px;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            background: #eff6ff;
+            color: var(--primary);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="sidebar">
+        <h2 style="color: var(--primary);"><i class="fas fa-graduation-cap"></i> MathVidya</h2>
+        <nav style="margin-top: 2rem;">
+            <a href="#" class="nav-link active"><i class="fas fa-home"></i> My Learning</a>
+            <a href="#" class="nav-link"><i class="fas fa-book"></i> Browse Courses</a>
+            <a href="#" class="nav-link"><i class="fas fa-chart-bar"></i> Progress</a>
+            <a href="/" class="nav-link" style="margin-top: 2rem; color: #ef4444;"><i class="fas fa-sign-out-alt"></i>
+                Logout</a>
+        </nav>
+    </div>
+
+    <div class="main-content">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+            <h2>Welcome back, <span id="student-name">Student</span>! 👋</h2>
+            <div
+                style="background: white; padding: 5px 15px; border-radius: 20px; font-weight: 600; color: var(--primary);">
+                <i class="fas fa-star"></i> Level 1 Scholar
+            </div>
+        </div>
+
+        <div
+            style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem; margin-bottom: 2rem;">
+            <div class="card" style="border-left: 4px solid #2563eb;">
+                <h3 style="margin: 0; font-size: 2rem;">0</h3>
+                <p style="color: #666; margin: 5px 0 0;">Courses Enrolled</p>
+            </div>
+            <div class="card" style="border-left: 4px solid #10b981;">
+                <h3 style="margin: 0; font-size: 2rem;">0%</h3>
+                <p style="color: #666; margin: 5px 0 0;">Average Score</p>
+            </div>
+            <div class="card" style="border-left: 4px solid #f59e0b;">
+                <h3 style="margin: 0; font-size: 2rem;">0h</h3>
+                <p style="color: #666; margin: 5px 0 0;">Learning Time</p>
+            </div>
+        </div>
+
+        <h3>Continue Learning</h3>
+        <div class="card" style="text-align: center; padding: 3rem;">
+            <img src="https://cdni.iconscout.com/illustration/premium/thumb/online-learning-4315013-3591932.png"
+                style="width: 200px; opacity: 0.8;">
+            <p>You haven't enrolled in any courses yet.</p>
+            <button class="btn"
+                style="background: var(--primary); color: white; padding: 10px 20px; border: none; border-radius: 6px; cursor: pointer;">Browse
+                Catalogue</button>
+        </div>
+    </div>
+
+    <script>
+        const user = JSON.parse(localStorage.getItem('user'));
+        if (user) {
+            document.getElementById('student-name').textContent = user.name.split(' ')[0];
+        } else {
+            window.location.href = '/';
+        }
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,1447 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MathVidya - Free Mathematics Community Platform</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@300;400;600&family=Inter:wght@300;400;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #2d5af1;
+            --primary-dark: #1a3fc7;
+            --secondary: #8a2be2;
+            --accent: #00b894;
+            --math-orange: #ff7b25;
+            --light: #f8fafc;
+            --dark: #1e293b;
+            --gray: #64748b;
+            --success: #00b894;
+            --warning: #f9c74f;
+            --community-blue: #4361ee;
+            --community-purple: #7209b7;
+            --contributor-gold: #ffd700;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #f0f4ff 0%, #f8fafc 100%);
+            color: var(--dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .math-font {
+            font-family: 'Source Code Pro', monospace;
+        }
+
+        /* Header */
+        header {
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        .logo-text {
+            font-size: 1.8rem;
+            font-weight: 700;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: var(--dark);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1rem;
+            padding: 0.5rem 0;
+            position: relative;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 3px;
+            bottom: 0;
+            left: 0;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            transition: width 0.3s;
+            border-radius: 2px;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .auth-buttons {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .btn {
+            padding: 0.7rem 1.8rem;
+            border-radius: 8px;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            font-size: 0.95rem;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            box-shadow: 0 4px 6px rgba(45, 90, 241, 0.2);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(45, 90, 241, 0.3);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+
+        .btn-outline:hover {
+            background: rgba(45, 90, 241, 0.05);
+        }
+
+        .btn-community {
+            background: linear-gradient(135deg, var(--community-blue), var(--community-purple));
+            color: white;
+            box-shadow: 0 4px 6px rgba(67, 97, 238, 0.2);
+        }
+
+        .btn-community:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(67, 97, 238, 0.3);
+        }
+
+        .btn-math {
+            background: var(--math-orange);
+            color: white;
+        }
+
+        .btn-contribute {
+            background: linear-gradient(135deg, var(--contributor-gold), #ffaa00);
+            color: #333;
+            font-weight: 700;
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 5rem 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background:
+                radial-gradient(circle at 20% 80%, rgba(45, 90, 241, 0.08) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(138, 43, 226, 0.08) 0%, transparent 50%);
+            z-index: -1;
+        }
+
+        .hero-content {
+            text-align: center;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+        }
+
+        .hero h1 span {
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            color: var(--gray);
+            max-width: 700px;
+            margin: 0 auto 2.5rem;
+        }
+
+        .hero-badges {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+            margin-top: 3rem;
+        }
+
+        .badge {
+            background: white;
+            padding: 0.8rem 1.5rem;
+            border-radius: 50px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        .badge i {
+            color: var(--accent);
+        }
+
+        /* Contribution Section */
+        .contribute-section {
+            padding: 5rem 0;
+            background: white;
+        }
+
+        .contribute-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .contribute-card {
+            background: var(--light);
+            border-radius: 12px;
+            padding: 2rem;
+            transition: all 0.3s;
+            border: 2px solid transparent;
+            text-align: center;
+        }
+
+        .contribute-card:hover {
+            border-color: var(--primary);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .contribute-icon {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            color: white;
+            font-size: 1.8rem;
+        }
+
+        .contribute-card h3 {
+            color: var(--dark);
+            margin-bottom: 1rem;
+        }
+
+        .contribute-points {
+            text-align: left;
+            margin: 1.5rem 0;
+        }
+
+        .contribute-points li {
+            margin-bottom: 0.8rem;
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+        }
+
+        .contribute-points li i {
+            color: var(--success);
+            margin-top: 3px;
+        }
+
+        /* Teaching Platform Section */
+        .teaching-platform {
+            padding: 5rem 0;
+            background: linear-gradient(135deg, #4361ee15, #7209b715);
+        }
+
+        .teaching-steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .step-card {
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            position: relative;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .step-number {
+            position: absolute;
+            top: -20px;
+            left: -20px;
+            width: 50px;
+            height: 50px;
+            background: var(--math-orange);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.2rem;
+            box-shadow: 0 4px 10px rgba(255, 123, 37, 0.3);
+        }
+
+        /* Support Section */
+        .support-section {
+            padding: 5rem 0;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            text-align: center;
+        }
+
+        .support-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .support-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 12px;
+            padding: 2rem;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: transform 0.3s;
+        }
+
+        .support-card:hover {
+            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        .support-card h3 {
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .donation-amounts {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin: 1.5rem 0;
+            flex-wrap: wrap;
+        }
+
+        .amount-btn {
+            padding: 0.8rem 1.5rem;
+            background: rgba(255, 255, 255, 0.2);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 8px;
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .amount-btn:hover,
+        .amount-btn.active {
+            background: white;
+            color: var(--primary);
+        }
+
+        .custom-amount {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .custom-amount input {
+            flex: 1;
+            padding: 0.8rem;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            font-size: 1rem;
+        }
+
+        /* Higher Education Upload Section */
+        .upload-section {
+            padding: 5rem 0;
+            background: white;
+        }
+
+        .upload-types {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .upload-card {
+            background: var(--light);
+            border-radius: 12px;
+            padding: 2rem;
+            border: 2px dashed var(--primary);
+            transition: all 0.3s;
+        }
+
+        .upload-card:hover {
+            border-color: var(--success);
+            background: rgba(0, 184, 148, 0.05);
+        }
+
+        .upload-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 1.5rem;
+        }
+
+        .upload-icon {
+            width: 60px;
+            height: 60px;
+            background: var(--primary);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+        }
+
+        .upload-form {
+            margin-top: 1.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.8rem;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .upload-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            width: 100%;
+            padding: 1rem;
+            background: var(--light);
+            border: 2px dashed var(--gray);
+            border-radius: 8px;
+            color: var(--gray);
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .upload-btn:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+            background: rgba(45, 90, 241, 0.05);
+        }
+
+        /* Contributor Recognition */
+        .contributor-section {
+            padding: 5rem 0;
+            background: linear-gradient(135deg, #ffd70010, #ffaa0010);
+        }
+
+        .contributor-levels {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .level-card {
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            border-top: 5px solid transparent;
+        }
+
+        .level-card.bronze {
+            border-top-color: #cd7f32;
+        }
+
+        .level-card.silver {
+            border-top-color: #c0c0c0;
+        }
+
+        .level-card.gold {
+            border-top-color: var(--contributor-gold);
+        }
+
+        .level-card.platinum {
+            border-top-color: #e5e4e2;
+        }
+
+        .level-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .level-card.bronze .level-icon {
+            color: #cd7f32;
+        }
+
+        .level-card.silver .level-icon {
+            color: #c0c0c0;
+        }
+
+        .level-card.gold .level-icon {
+            color: var(--contributor-gold);
+        }
+
+        .level-card.platinum .level-icon {
+            color: #e5e4e2;
+        }
+
+        /* Common Styles */
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--dark);
+        }
+
+        .section-title p {
+            color: var(--gray);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 4rem 0 2rem;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-col h4 {
+            color: white;
+            margin-bottom: 1.5rem;
+            font-size: 1.2rem;
+        }
+
+        .footer-col ul {
+            list-style: none;
+        }
+
+        .footer-col ul li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-col ul li a {
+            color: #cbd5e1;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-col ul li a:hover {
+            color: white;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .social-links a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: white;
+            text-decoration: none;
+            transition: background-color 0.3s, transform 0.3s;
+        }
+
+        .social-links a:hover {
+            background-color: var(--primary);
+            transform: translateY(-3px);
+        }
+
+        .telegram-notification {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 1rem;
+            border-radius: 8px;
+            margin-top: 1.5rem;
+        }
+
+        .telegram-notification a {
+            color: var(--warning);
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #94a3b8;
+            font-size: 0.9rem;
+        }
+
+        .copyright a {
+            color: var(--accent);
+            text-decoration: none;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .auth-buttons {
+                flex-direction: column;
+                width: 100%;
+                margin-top: 1rem;
+            }
+
+            .btn {
+                width: 100%;
+            }
+
+            .contribute-grid,
+            .teaching-steps,
+            .support-options,
+            .upload-types,
+            .contributor-levels {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Animation */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in {
+            animation: fadeInUp 0.6s ease-out;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container nav-container">
+            <a href="#" class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-infinity"></i>
+                </div>
+                <div class="logo-text">MathVidya</div>
+            </a>
+
+            <div class="nav-links">
+                <a href="#home">Home</a>
+                <a href="#contribute">Contribute</a>
+                <a href="#teach">Teach</a>
+                <a href="#upload">Upload</a>
+                <a href="#support">Support</a>
+                <a href="#contributors">Contributors</a>
+                <a href="#community">Community</a>
+            </div>
+
+            <div class="auth-buttons">
+                <a href="login.html" class="btn btn-outline" style="text-decoration: none;">Login</a>
+                <a href="login.html" class="btn btn-community" style="text-decoration: none;">Join Free</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-bg"></div>
+        <div class="container">
+            <div class="hero-content">
+                <h1>Contribute to <span>Mathematics Education</span></h1>
+                <p>Share your knowledge, support the community, and help advance mathematical education globally.
+                    Everything is free and accessible to everyone.</p>
+
+                <div class="hero-badges">
+                    <div class="badge">
+                        <i class="fas fa-share-alt"></i>
+                        <span>Share Knowledge</span>
+                    </div>
+                    <div class="badge">
+                        <i class="fas fa-chalkboard-teacher"></i>
+                        <span>Teach Others</span>
+                    </div>
+                    <div class="badge">
+                        <i class="fas fa-hands-helping"></i>
+                        <span>Support Free Education</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contribution Section -->
+    <section class="contribute-section" id="contribute">
+        <div class="container">
+            <div class="section-title">
+                <h2>How You Can Contribute</h2>
+                <p>Share your mathematical knowledge and help others learn</p>
+            </div>
+
+            <div class="contribute-grid">
+                <div class="contribute-card fade-in">
+                    <div class="contribute-icon">
+                        <i class="fas fa-video"></i>
+                    </div>
+                    <h3>Record Lectures</h3>
+                    <p>Create video lectures on mathematical topics</p>
+                    <div class="contribute-points">
+                        <li><i class="fas fa-check"></i> Record using your webcam</li>
+                        <li><i class="fas fa-check"></i> Use digital whiteboard</li>
+                        <li><i class="fas fa-check"></i> Upload to our platform</li>
+                        <li><i class="fas fa-check"></i> Get community feedback</li>
+                    </div>
+                    <a href="#" class="btn btn-primary">Start Recording</a>
+                </div>
+
+                <div class="contribute-card fade-in">
+                    <div class="contribute-icon">
+                        <i class="fas fa-file-pdf"></i>
+                    </div>
+                    <h3>Upload Notes & PDFs</h3>
+                    <p>Share your study materials with the community</p>
+                    <div class="contribute-points">
+                        <li><i class="fas fa-check"></i> Lecture notes</li>
+                        <li><i class="fas fa-check"></i> Problem sets with solutions</li>
+                        <li><i class="fas fa-check"></i> Research summaries</li>
+                        <li><i class="fas fa-check"></i> Textbook recommendations</li>
+                    </div>
+                    <a href="#" class="btn btn-primary">Upload Notes</a>
+                </div>
+
+                <div class="contribute-card fade-in">
+                    <div class="contribute-icon">
+                        <i class="fas fa-question-circle"></i>
+                    </div>
+                    <h3>Create Quizzes & Problems</h3>
+                    <p>Design challenging problems for others</p>
+                    <div class="contribute-points">
+                        <li><i class="fas fa-check"></i> Create multiple choice questions</li>
+                        <li><i class="fas fa-check"></i> Add step-by-step solutions</li>
+                        <li><i class="fas fa-check"></i> Categorize by difficulty</li>
+                        <li><i class="fas fa-check"></i> Track student performance</li>
+                    </div>
+                    <a href="#" class="btn btn-primary">Create Quiz</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Teaching Platform Section -->
+    <section class="teaching-platform" id="teach">
+        <div class="container">
+            <div class="section-title">
+                <h2>Teach on MathVidya Platform</h2>
+                <p>Become a volunteer teacher and share your expertise</p>
+            </div>
+
+            <div class="teaching-steps">
+                <div class="step-card fade-in">
+                    <div class="step-number">1</div>
+                    <h3>Apply as Teacher</h3>
+                    <p>Submit your credentials and teaching experience. We welcome everyone from students to professors.
+                    </p>
+                    <ul class="contribute-points">
+                        <li><i class="fas fa-check"></i> No formal requirements</li>
+                        <li><i class="fas fa-check"></i> Share your expertise</li>
+                        <li><i class="fas fa-check"></i> Get verified badge</li>
+                    </ul>
+                </div>
+
+                <div class="step-card fade-in">
+                    <div class="step-number">2</div>
+                    <h3>Schedule Live Sessions</h3>
+                    <p>Choose your preferred time slots for live teaching sessions. We handle the technical setup.</p>
+                    <ul class="contribute-points">
+                        <li><i class="fas fa-check"></i> Flexible scheduling</li>
+                        <li><i class="fas fa-check"></i> Interactive whiteboard</li>
+                        <li><i class="fas fa-check"></i> Student Q&A support</li>
+                    </ul>
+                </div>
+
+                <div class="step-card fade-in">
+                    <div class="step-number">3</div>
+                    <h3>Get Recognition</h3>
+                    <p>Build your reputation in the mathematics community with ratings, reviews, and contribution
+                        badges.</p>
+                    <ul class="contribute-points">
+                        <li><i class="fas fa-check"></i> Community ratings</li>
+                        <li><i class="fas fa-check"></i> Teaching certificate</li>
+                        <li><i class="fas fa-check"></i> Featured on platform</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div style="text-align: center; margin-top: 3rem;">
+                <a href="#" class="btn btn-contribute">
+                    <i class="fas fa-chalkboard-teacher"></i> Apply to Teach
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Donation Section -->
+    <section id="donate"
+        style="padding: 6rem 2rem; background: linear-gradient(135deg, #4361ee 0%, #7209b7 100%); position: relative; overflow: hidden; color: white;">
+        <div class="container" style="text-align: center; position: relative; z-index: 1;">
+            <h2 style="font-size: 2.5rem; margin-bottom: 1rem; font-weight: 700;">Support Free Education</h2>
+            <p style="font-size: 1.2rem; margin-bottom: 3rem; opacity: 0.9;">We are community-funded. Your contribution
+                keeps MathVidya free for everyone.</p>
+
+            <div
+                style="background: white; color: var(--dark); padding: 3rem; border-radius: 20px; max-width: 800px; margin: 0 auto; box-shadow: 0 20px 40px rgba(0,0,0,0.2);">
+                <h3 style="margin-bottom: 2rem;">Choose Amount (INR)</h3>
+
+                <div style="display: flex; gap: 15px; justify-content: center; flex-wrap: wrap; margin-bottom: 2rem;">
+                    <button class="amount-btn" onclick="selectAmount(this, 100)"
+                        style="padding: 12px 25px; border: 2px solid #ddd; background: white; border-radius: 10px; cursor: pointer; font-weight: 600;">₹100</button>
+                    <button class="amount-btn" onclick="selectAmount(this, 500)"
+                        style="padding: 12px 25px; border: 2px solid #ddd; background: white; border-radius: 10px; cursor: pointer; font-weight: 600;">₹500</button>
+                    <button class="amount-btn" onclick="selectAmount(this, 1000)"
+                        style="padding: 12px 25px; border: 2px solid #ddd; background: white; border-radius: 10px; cursor: pointer; font-weight: 600;">₹1000</button>
+                    <input type="number" id="custom-amount" placeholder="Custom ₹"
+                        style="padding: 12px; border: 2px solid #ddd; border-radius: 10px; width: 120px; text-align: center;">
+                </div>
+
+                <button onclick="processDonation()" class="btn btn-primary"
+                    style="padding: 15px 40px; font-size: 1.2rem; border-radius: 12px; background: linear-gradient(90deg, #4361ee, #7209b7); border: none; color: white; cursor: pointer; box-shadow: 0 10px 20px rgba(67, 97, 238, 0.3);">
+                    Donate via UPI <i class="fas fa-heart"></i>
+                </button>
+
+                <p style="margin-top: 1.5rem; font-size: 0.9rem; color: #666;">
+                    <i class="fas fa-lock"></i> Secure Payment • Tax Deductible
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Support Section (Partnerships) -->
+    <section class="support-section" id="support">
+        <div class="container">
+            <div class="section-title">
+                <h2>Support MathVidya</h2>
+                <p>Help us keep mathematics education free for everyone</p>
+            </div>
+
+            <div class="support-options">
+                <div class="support-card fade-in">
+                    <h3><i class="fas fa-heart"></i> One-Time Donation</h3>
+                    <p>Make a single contribution to support our operations</p>
+
+                    <div class="donation-amounts">
+                        <!-- Removed: Use Rupee Donation Section Above -->
+                    </div>
+
+                    <div class="custom-amount">
+                        <p style="color: #666;">Please use the Rupee donation section above for contributions.</p>
+                    </div>
+
+                    <p style="margin-top: 1rem; font-size: 0.9rem; opacity: 0.8;">
+                        <i class="fas fa-lock"></i> Secure payment processing
+                    </p>
+                </div>
+
+                <div class="support-card fade-in">
+                    <h3><i class="fas fa-star"></i> Monthly Support</h3>
+                    <p>Become a sustaining member with monthly contributions</p>
+
+                    <div style="margin: 2rem 0;">
+                        <div style="font-size: 2.5rem; font-weight: 700; margin-bottom: 1rem;">
+                            ₹500 <span style="font-size: 1rem; opacity: 0.8;">/month</span>
+                        </div>
+                        <p>Sustaining members get special recognition and early access to new features.</p>
+                    </div>
+
+                    <button class="btn btn-light" style="width: 100%;" onclick="becomeSustainer()">
+                        <i class="fas fa-crown"></i> Become Sustainer
+                    </button>
+                </div>
+
+                <div class="support-card fade-in">
+                    <h3><i class="fas fa-handshake"></i> Institutional Support</h3>
+                    <p>Universities and organizations can partner with us</p>
+
+                    <ul class="contribute-points" style="text-align: left; margin: 2rem 0;">
+                        <li><i class="fas fa-check"></i> University partnership</li>
+                        <li><i class="fas fa-check"></i> Research collaboration</li>
+                        <li><i class="fas fa-check"></i> Resource sharing</li>
+                        <li><i class="fas fa-check"></i> Joint workshops</li>
+                    </ul>
+
+                    <button class="btn btn-outline" style="width: 100%; border-color: white; color: white;">
+                        <i class="fas fa-university"></i> Partner with Us
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Higher Education Upload Section -->
+    <section class="upload-section" id="upload">
+        <div class="container">
+            <div class="section-title">
+                <h2>Upload Higher Education Materials</h2>
+                <p>Share B.Sc, M.Sc, and advanced mathematics resources</p>
+            </div>
+
+            <div class="upload-types">
+                <div class="upload-card fade-in">
+                    <div class="upload-header">
+                        <div class="upload-icon">
+                            <i class="fas fa-file-alt"></i>
+                        </div>
+                        <div>
+                            <h3>PYQ Upload</h3>
+                            <p>Previous Year Question Papers</p>
+                        </div>
+                    </div>
+
+                    <div class="upload-form">
+                        <div class="form-group">
+                            <label for="university">University</label>
+                            <select id="university">
+                                <option value="">Select University</option>
+                                <option value="du">University of Delhi</option>
+                                <option value="bhu">Banaras Hindu University</option>
+                                <option value="mu">Magadh University</option>
+                                <option value="pu">Patna University</option>
+                                <option value="munger">Munger University</option>
+                                <option value="iit">IITs</option>
+                                <option value="other">Other University</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="course">Course Level</label>
+                            <select id="course">
+                                <option value="">Select Course</option>
+                                <option value="bsc">B.Sc Mathematics</option>
+                                <option value="msc">M.Sc Mathematics</option>
+                                <option value="phd">Ph.D Mathematics</option>
+                                <option value="net">NET JRF</option>
+                                <option value="gate">GATE Mathematics</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="session">Session/Year</label>
+                            <input type="text" id="session" placeholder="e.g., 2023-2025">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="subject">Subject/Topic</label>
+                            <input type="text" id="subject" placeholder="e.g., Real Analysis, Algebra">
+                        </div>
+
+                        <button class="upload-btn">
+                            <i class="fas fa-cloud-upload-alt"></i>
+                            Upload Question Paper (PDF/Image)
+                        </button>
+                    </div>
+                </div>
+
+                <div class="upload-card fade-in">
+                    <div class="upload-header">
+                        <div class="upload-icon">
+                            <i class="fas fa-book"></i>
+                        </div>
+                        <div>
+                            <h3>Syllabus Upload</h3>
+                            <p>University Course Syllabi</p>
+                        </div>
+                    </div>
+
+                    <div class="upload-form">
+                        <div class="form-group">
+                            <label for="syllabus-university">University</label>
+                            <input type="text" id="syllabus-university" placeholder="University name">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="degree">Degree Program</label>
+                            <select id="degree">
+                                <option value="">Select Program</option>
+                                <option value="bsc">B.Sc (Hons) Mathematics</option>
+                                <option value="bsc-general">B.Sc General Mathematics</option>
+                                <option value="msc">M.Sc Mathematics</option>
+                                <option value="integrated">Integrated M.Sc</option>
+                                <option value="phd">Ph.D Coursework</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="semester">Semester</label>
+                            <select id="semester">
+                                <option value="">Select Semester</option>
+                                <option value="1">Semester 1</option>
+                                <option value="2">Semester 2</option>
+                                <option value="3">Semester 3</option>
+                                <option value="4">Semester 4</option>
+                                <option value="5">Semester 5</option>
+                                <option value="6">Semester 6</option>
+                                <option value="all">Complete Syllabus</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="description">Description</label>
+                            <textarea id="description" rows="3"
+                                placeholder="Brief description of syllabus content"></textarea>
+                        </div>
+
+                        <button class="upload-btn">
+                            <i class="fas fa-cloud-upload-alt"></i>
+                            Upload Syllabus Document
+                        </button>
+                    </div>
+                </div>
+
+                <div class="upload-card fade-in">
+                    <div class="upload-header">
+                        <div class="upload-icon">
+                            <i class="fas fa-graduation-cap"></i>
+                        </div>
+                        <div>
+                            <h3>Advanced Resources</h3>
+                            <p>Research-level Materials</p>
+                        </div>
+                    </div>
+
+                    <div class="upload-form">
+                        <div class="form-group">
+                            <label for="resource-type">Resource Type</label>
+                            <select id="resource-type">
+                                <option value="">Select Type</option>
+                                <option value="research-paper">Research Paper</option>
+                                <option value="lecture-notes">Advanced Lecture Notes</option>
+                                <option value="problem-sets">Challenge Problems</option>
+                                <option value="textbook">Textbook Chapter</option>
+                                <option value="conference">Conference Notes</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="field">Mathematical Field</label>
+                            <select id="field">
+                                <option value="">Select Field</option>
+                                <option value="algebra">Algebra</option>
+                                <option value="analysis">Analysis</option>
+                                <option value="topology">Topology</option>
+                                <option value="geometry">Geometry</option>
+                                <option value="number-theory">Number Theory</option>
+                                <option value="applied">Applied Mathematics</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="level">Difficulty Level</label>
+                            <select id="level">
+                                <option value="">Select Level</option>
+                                <option value="bsc">B.Sc Level</option>
+                                <option value="msc">M.Sc Level</option>
+                                <option value="phd">Ph.D Level</option>
+                                <option value="research">Research Level</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="author">Author/Creator</label>
+                            <input type="text" id="author" placeholder="Your name or original author">
+                        </div>
+
+                        <button class="upload-btn">
+                            <i class="fas fa-cloud-upload-alt"></i>
+                            Upload Advanced Resource
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contributor Recognition Section -->
+    <section class="contributor-section" id="contributors">
+        <div class="container">
+            <div class="section-title">
+                <h2>Contributor Recognition</h2>
+                <p>Get recognized for your contributions to the mathematics community</p>
+            </div>
+
+            <div class="contributor-levels">
+                <div class="level-card bronze fade-in">
+                    <div class="level-icon">
+                        <i class="fas fa-seedling"></i>
+                    </div>
+                    <h3>Bronze Contributor</h3>
+                    <p>5+ contributions</p>
+                    <ul class="contribute-points" style="text-align: left;">
+                        <li><i class="fas fa-check"></i> Contributor badge</li>
+                        <li><i class="fas fa-check"></i> Basic analytics</li>
+                        <li><i class="fas fa-check"></i> Community recognition</li>
+                    </ul>
+                </div>
+
+                <div class="level-card silver fade-in">
+                    <div class="level-icon">
+                        <i class="fas fa-leaf"></i>
+                    </div>
+                    <h3>Silver Contributor</h3>
+                    <p>25+ contributions</p>
+                    <ul class="contribute-points" style="text-align: left;">
+                        <li><i class="fas fa-check"></i> All Bronze benefits</li>
+                        <li><i class="fas fa-check"></i> Featured on homepage</li>
+                        <li><i class="fas fa-check"></i> Early access to features</li>
+                    </ul>
+                </div>
+
+                <div class="level-card gold fade-in">
+                    <div class="level-icon">
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <h3>Gold Contributor</h3>
+                    <p>100+ contributions</p>
+                    <ul class="contribute-points" style="text-align: left;">
+                        <li><i class="fas fa-check"></i> All Silver benefits</li>
+                        <li><i class="fas fa-check"></i> Teaching opportunities</li>
+                        <li><i class="fas fa-check"></i> Mentorship role</li>
+                    </ul>
+                </div>
+
+                <div class="level-card platinum fade-in">
+                    <div class="level-icon">
+                        <i class="fas fa-crown"></i>
+                    </div>
+                    <h3>Platinum Contributor</h3>
+                    <p>500+ contributions</p>
+                    <ul class="contribute-points" style="text-align: left;">
+                        <li><i class="fas fa-check"></i> All Gold benefits</li>
+                        <li><i class="fas fa-check"></i> Advisory board position</li>
+                        <li><i class="fas fa-check"></i> Conference invitations</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div style="text-align: center; margin-top: 3rem;">
+                <a href="#" class="btn btn-contribute">
+                    <i class="fas fa-trophy"></i> View Contributor Hall of Fame
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h4>MathVidya</h4>
+                    <p>A community-driven platform for advancing mathematical knowledge globally. Free forever for
+                        everyone.</p>
+
+                    <div class="telegram-notification">
+                        <p><i class="fab fa-telegram"></i> <strong>Community Updates:</strong></p>
+                        <a href="https://t.me/mathvidya_updates" target="_blank">t.me/mathvidya_updates</a>
+                    </div>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Contribution</h4>
+                    <ul>
+                        <li><a href="#contribute">How to Contribute</a></li>
+                        <li><a href="#teach">Teach on Platform</a></li>
+                        <li><a href="#upload">Upload Resources</a></li>
+                        <li><a href="#contributors">Contributor Levels</a></li>
+                        <li><a href="#">Quality Guidelines</a></li>
+                        <li><a href="#">Verification Process</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Higher Education</h4>
+                    <ul>
+                        <li><a href="#">B.Sc Mathematics</a></li>
+                        <li><a href="#">M.Sc Mathematics</a></li>
+                        <li><a href="#">NET JRF Preparation</a></li>
+                        <li><a href="#">GATE Mathematics</a></li>
+                        <li><a href="#">Research Papers</a></li>
+                        <li><a href="#">University Syllabi</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Connect</h4>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-telegram"></i></a>
+                        <a href="#"><i class="fab fa-discord"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-github"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+
+                    <h4 style="margin-top: 2rem;">Contact for Partnerships</h4>
+                    <p>Email: partnerships@mathvidya.org</p>
+                    <p>For Institutional Support</p>
+                </div>
+            </div>
+
+            <div class="copyright">
+                <p>MathVidya &copy; 2023 | Free Mathematics Education Platform |
+                    <a href="#">Contribution Guidelines</a> |
+                    <a href="#">Privacy Policy</a> |
+                    <a href="#">Code of Conduct</a>
+                </p>
+                <p style="margin-top: 1rem;">Platform maintained by volunteer contributors worldwide</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Contribution Cards Animation
+        const contributeCards = document.querySelectorAll('.contribute-card');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('fade-in');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.fade-in').forEach(card => {
+            observer.observe(card);
+        });
+
+        // Donation Amount Selection
+        const amountButtons = document.querySelectorAll('.amount-btn');
+        amountButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                amountButtons.forEach(btn => btn.classList.remove('active'));
+                button.classList.add('active');
+                document.getElementById('custom-amount').value = button.dataset.amount;
+            });
+        });
+
+        // Custom Amount Input
+        document.getElementById('custom-amount').addEventListener('input', function () {
+            amountButtons.forEach(btn => btn.classList.remove('active'));
+        });
+
+        // Donation Processing
+        function processDonation() {
+            const customAmount = document.getElementById('custom-amount').value;
+            const selectedAmount = document.querySelector('.amount-btn.active')?.dataset.amount;
+            const amount = customAmount || selectedAmount || '500';
+
+            alert(`Thank you for your donation of ₹${amount}!\n\nIn a real implementation, this would redirect to a secure payment gateway.`);
+        }
+
+        function becomeSustainer() {
+            alert(`Thank you for becoming a sustaining member!\n\nMonthly contribution: ₹500\nBenefits:\n• Special recognition badge\n• Early access to features\n• Sustainer-only community events\n• Quarterly impact reports`);
+        }
+
+        // Upload Form Handling
+        document.querySelectorAll('.upload-btn').forEach(button => {
+            button.addEventListener('click', function () {
+                const card = this.closest('.upload-card');
+                const title = card.querySelector('h3').textContent;
+
+                alert(`In a real implementation, this would open a file upload dialog for:\n\n${title}\n\nFeatures:\n• File size limit: 50MB\n• Supported formats: PDF, DOC, PNG, JPG\n• Automatic university verification\n• Duplicate check system\n• Upload progress tracking`);
+            });
+        });
+
+        // Teaching Application
+        document.querySelector('.btn-contribute').addEventListener('click', function (e) {
+            if (this.textContent.includes('Apply to Teach')) {
+                e.preventDefault();
+                alert(`Teaching Application Process:\n\n1. Fill application form with:\n   • Teaching experience\n   • Subjects you can teach\n   • Available time slots\n   • Sample teaching material\n\n2. Interview with community moderators\n3. Trial teaching session\n4. Get verified teacher badge\n\nWe welcome all levels - from advanced students to professors!`);
+            }
+        });
+
+        // Form Validation Example
+        document.querySelectorAll('select, input').forEach(field => {
+            field.addEventListener('change', function () {
+                if (this.value.trim() !== '') {
+                    this.style.borderColor = '#00b894';
+                } else {
+                    this.style.borderColor = '#e2e8f0';
+                }
+            });
+        });
+
+        // Animate cards on scroll
+        window.addEventListener('scroll', () => {
+            const cards = document.querySelectorAll('.fade-in');
+            cards.forEach(card => {
+                const rect = card.getBoundingClientRect();
+                if (rect.top < window.innerHeight * 0.8) {
+                    card.style.opacity = '1';
+                    card.style.transform = 'translateY(0)';
+                }
+            });
+        });
+
+        // Initialize animation
+        window.dispatchEvent(new Event('scroll'));
+    </script>
+    <!-- Payment Modal -->
+    <div id="payment-modal"
+        style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.85); z-index: 3000; align-items: center; justify-content: center;">
+        <div
+            style="background: white; padding: 2rem; border-radius: 16px; width: 90%; max-width: 400px; text-align: center; position: relative;">
+            <span onclick="document.getElementById('payment-modal').style.display='none'"
+                style="position: absolute; top: 15px; right: 15px; cursor: pointer; font-size: 1.5rem;">&times;</span>
+            <h3>Scan to Pay</h3>
+            <h2 id="pay-amount-display" style="color: var(--primary); margin: 1rem 0;">₹500</h2>
+            <img id="dynamic-qr" src="" style="width: 200px; height: 200px; margin-bottom: 1rem;" alt="QR Code">
+            <p style="margin-bottom: 1rem;">UPI ID: <strong>mathvidya@upi</strong></p>
+            <input type="text" id="utr-input" placeholder="Enter UPI Ref / UTR Number"
+                style="width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 8px; margin-bottom: 1rem;">
+            <button onclick="submitUTR()" class="btn btn-primary" style="width: 100%;">Verify Payment</button>
+        </div>
+    </div>
+    <script src="js/script.js"></script>
+</body>
+
+</html>

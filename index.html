@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MathVidya - Free Mathematics Community Platform</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@300;400;600&family=Inter:wght@300;400;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container nav-container">
+            <a href="#" class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-infinity"></i>
+                </div>
+                <div class="logo-text">MathVidya</div>
+            </a>
+
+            <div class="nav-links">
+                <a href="#home">Home</a>
+                <a href="#resources">Resources</a>
+                <a href="#contribute">Contribute</a>
+                <a href="#teach">Teach</a>
+                <a href="#upload">Upload</a>
+                <a href="#support">Support</a>
+                <a href="#community">Community</a>
+            </div>
+
+            <div class="auth-buttons" id="auth-buttons">
+                <a href="login.html" class="btn btn-outline">Login</a>
+                <a href="login.html" class="btn btn-community">Join Free</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-bg"></div>
+        <div class="container">
+            <div class="hero-content">
+                <h1>Contribute to <span>Mathematics Education</span></h1>
+                <p>Share your knowledge, support the community, and help advance mathematical education globally.
+                    Everything is free and accessible to everyone.</p>
+
+                <div class="hero-badges">
+                    <div class="badge">
+                        <i class="fas fa-share-alt"></i>
+                        <span>Share Knowledge</span>
+                    </div>
+                    <div class="badge">
+                        <i class="fas fa-chalkboard-teacher"></i>
+                        <span>Teach Others</span>
+                    </div>
+                    <div class="badge">
+                        <i class="fas fa-hands-helping"></i>
+                        <span>Support Free Education</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Resources Section (New) -->
+    <section class="upload-section" id="resources"
+        style="background: #f8fafc; border-top: 1px solid #e2e8f0; border-bottom: 1px solid #e2e8f0;">
+        <div class="container">
+            <div class="section-title">
+                <h2>Browse Resources</h2>
+                <p>Latest study materials, PYQs, and notes uploaded by the community</p>
+                <div style="margin-top: 1rem;">
+                    <button class="btn btn-outline" onclick="loadResources()">
+                        <i class="fas fa-sync-alt"></i> Refresh List
+                    </button>
+                </div>
+            </div>
+
+            <div id="resources-grid" class="upload-types"
+                style="grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));">
+                <div style="grid-column: 1 / -1; text-align: center; color: var(--gray);">
+                    <i class="fas fa-spinner fa-spin"></i> Loading resources...
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contribution Section -->
+    <section class="contribute-section" id="contribute">
+        <div class="container">
+            <div class="section-title">
+                <h2>How You Can Contribute</h2>
+                <p>Share your mathematical knowledge and help others learn</p>
+            </div>
+
+            <div class="contribute-grid">
+                <div class="contribute-card fade-in">
+                    <div class="contribute-icon">
+                        <i class="fas fa-video"></i>
+                    </div>
+                    <h3>Record Lectures</h3>
+                    <p>Create video lectures on mathematical topics</p>
+                    <div class="contribute-points">
+                        <li><i class="fas fa-check"></i> Record using your webcam</li>
+                        <li><i class="fas fa-check"></i> Use digital whiteboard</li>
+                        <li><i class="fas fa-check"></i> Upload to our platform</li>
+                        <li><i class="fas fa-check"></i> Get community feedback</li>
+                    </div>
+                    <a href="#" class="btn btn-primary">Start Recording</a>
+                </div>
+
+                <div class="contribute-card fade-in">
+                    <div class="contribute-icon">
+                        <i class="fas fa-file-pdf"></i>
+                    </div>
+                    <h3>Upload Notes & PDFs</h3>
+                    <p>Share your study materials with the community</p>
+                    <div class="contribute-points">
+                        <li><i class="fas fa-check"></i> Lecture notes</li>
+                        <li><i class="fas fa-check"></i> Problem sets with solutions</li>
+                        <li><i class="fas fa-check"></i> Research summaries</li>
+                        <li><i class="fas fa-check"></i> Textbook recommendations</li>
+                    </div>
+                    <a href="#" class="btn btn-primary">Upload Notes</a>
+                </div>
+
+                <div class="contribute-card fade-in">
+                    <div class="contribute-icon">
+                        <i class="fas fa-question-circle"></i>
+                    </div>
+                    <h3>Create Quizzes & Problems</h3>
+                    <p>Design challenging problems for others</p>
+                    <div class="contribute-points">
+                        <li><i class="fas fa-check"></i> Create multiple choice questions</li>
+                        <li><i class="fas fa-check"></i> Add step-by-step solutions</li>
+                        <li><i class="fas fa-check"></i> Categorize by difficulty</li>
+                        <li><i class="fas fa-check"></i> Track student performance</li>
+                    </div>
+                    <a href="#" class="btn btn-primary">Create Quiz</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Teaching Platform Section -->
+    <section class="teaching-platform" id="teach">
+        <div class="container">
+            <div class="section-title">
+                <h2>Teach on MathVidya Platform</h2>
+                <p>Become a volunteer teacher and share your expertise</p>
+            </div>
+
+            <div class="teaching-steps">
+                <div class="step-card fade-in">
+                    <div class="step-number">1</div>
+                    <h3>Apply as Teacher</h3>
+                    <p>Submit your credentials and teaching experience. We welcome everyone from students to professors.
+                    </p>
+                    <ul class="contribute-points">
+                        <li><i class="fas fa-check"></i> No formal requirements</li>
+                        <li><i class="fas fa-check"></i> Share your expertise</li>
+                        <li><i class="fas fa-check"></i> Get verified badge</li>
+                    </ul>
+                </div>
+
+                <div class="step-card fade-in">
+                    <div class="step-number">2</div>
+                    <h3>Schedule Live Sessions</h3>
+                    <p>Choose your preferred time slots for live teaching sessions. We handle the technical setup.</p>
+                    <ul class="contribute-points">
+                        <li><i class="fas fa-check"></i> Flexible scheduling</li>
+                        <li><i class="fas fa-check"></i> Interactive whiteboard</li>
+                        <li><i class="fas fa-check"></i> Student Q&A support</li>
+                    </ul>
+                </div>
+
+                <div class="step-card fade-in">
+                    <div class="step-number">3</div>
+                    <h3>Get Recognition</h3>
+                    <p>Build your reputation in the mathematics community with ratings, reviews, and contribution
+                        badges.</p>
+                    <ul class="contribute-points">
+                        <li><i class="fas fa-check"></i> Community ratings</li>
+                        <li><i class="fas fa-check"></i> Teaching certificate</li>
+                        <li><i class="fas fa-check"></i> Featured on platform</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div style="text-align: center; margin-top: 3rem;">
+                <a href="#" class="btn btn-contribute">
+                    <i class="fas fa-chalkboard-teacher"></i> Apply to Teach
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Courses Section -->
+    <section class="support-section" id="courses"
+        style="background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);">
+        <div class="container">
+            <div class="section-title">
+                <h2>Live Courses & Lectures</h2>
+                <p>Join our interactive sessions and structured learning paths</p>
+            </div>
+
+            <div class="support-options" id="courses-grid">
+                <!-- Courses injected via JS -->
+                <div style="text-align: center; width: 100%; color: var(--gray);">
+                    <i class="fas fa-spinner fa-spin"></i> Loading courses...
+    </section>
+
+    <!-- Higher Education Upload Section -->
+    <section class="upload-section" id="upload">
+        <div class="container">
+            <div class="section-title">
+                <h2>Upload Higher Education Materials</h2>
+                <p>Share B.Sc, M.Sc, and advanced mathematics resources</p>
+            </div>
+
+            <div class="upload-types">
+                <div class="upload-card fade-in">
+                    <div class="upload-header">
+                        <div class="upload-icon">
+                            <i class="fas fa-file-alt"></i>
+                        </div>
+                        <div>
+                            <h3>PYQ Upload</h3>
+                            <p>Previous Year Question Papers</p>
+                        </div>
+                    </div>
+
+                    <div class="upload-form">
+                        <div class="form-group">
+                            <label for="university">University</label>
+                            <select id="university">
+                                <option value="">Select University</option>
+                                <option value="du">University of Delhi</option>
+                                <option value="bhu">Banaras Hindu University</option>
+                                <option value="mu">Magadh University</option>
+                                <option value="pu">Patna University</option>
+                                <option value="munger">Munger University</option>
+                                <option value="iit">IITs</option>
+                                <option value="other">Other University</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="course">Course Level</label>
+                            <select id="course">
+                                <option value="">Select Course</option>
+                                <option value="bsc">B.Sc Mathematics</option>
+                                <option value="msc">M.Sc Mathematics</option>
+                                <option value="phd">Ph.D Mathematics</option>
+                                <option value="net">NET JRF</option>
+                                <option value="gate">GATE Mathematics</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="session">Session/Year</label>
+                            <input type="text" id="session" placeholder="e.g., 2023-2025">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="subject">Subject/Topic</label>
+                            <input type="text" id="subject" placeholder="e.g., Real Analysis, Algebra">
+                        </div>
+
+                        <button class="upload-btn">
+                            <i class="fas fa-cloud-upload-alt"></i>
+                            Upload Question Paper (PDF/Image)
+                        </button>
+                    </div>
+                </div>
+
+                <div class="upload-card fade-in">
+                    <div class="upload-header">
+                        <div class="upload-icon">
+                            <i class="fas fa-book"></i>
+                        </div>
+                        <div>
+                            <h3>Syllabus Upload</h3>
+                            <p>University Course Syllabi</p>
+                        </div>
+                    </div>
+
+                    <div class="upload-form">
+                        <div class="form-group">
+                            <label for="syllabus-university">University</label>
+                            <input type="text" id="syllabus-university" placeholder="University name">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="degree">Degree Program</label>
+                            <select id="degree">
+                                <option value="">Select Program</option>
+                                <option value="bsc">B.Sc (Hons) Mathematics</option>
+                                <option value="bsc-general">B.Sc General Mathematics</option>
+                                <option value="msc">M.Sc Mathematics</option>
+                                <option value="integrated">Integrated M.Sc</option>
+                                <option value="phd">Ph.D Coursework</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="semester">Semester</label>
+                            <select id="semester">
+                                <option value="">Select Semester</option>
+                                <option value="1">Semester 1</option>
+                                <option value="2">Semester 2</option>
+                                <option value="3">Semester 3</option>
+                                <option value="4">Semester 4</option>
+                                <option value="5">Semester 5</option>
+                                <option value="6">Semester 6</option>
+                                <option value="all">Complete Syllabus</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="description">Description</label>
+                            <textarea id="description" rows="3"
+                                placeholder="Brief description of syllabus content"></textarea>
+                        </div>
+
+                        <button class="upload-btn">
+                            <i class="fas fa-cloud-upload-alt"></i>
+                            Upload Syllabus Document
+                        </button>
+                    </div>
+                </div>
+
+                <div class="upload-card fade-in">
+                    <div class="upload-header">
+                        <div class="upload-icon">
+                            <i class="fas fa-graduation-cap"></i>
+                        </div>
+                        <div>
+                            <h3>Advanced Resources</h3>
+                            <p>Research-level Materials</p>
+                        </div>
+                    </div>
+
+                    <div class="upload-form">
+                        <div class="form-group">
+                            <label for="resource-type">Resource Type</label>
+                            <select id="resource-type">
+                                <option value="">Select Type</option>
+                                <option value="research-paper">Research Paper</option>
+                                <option value="lecture-notes">Advanced Lecture Notes</option>
+                                <option value="problem-sets">Challenge Problems</option>
+                                <option value="textbook">Textbook Chapter</option>
+                                <option value="conference">Conference Notes</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="field">Mathematical Field</label>
+                            <select id="field">
+                                <option value="">Select Field</option>
+                                <option value="algebra">Algebra</option>
+                                <option value="analysis">Analysis</option>
+                                <option value="topology">Topology</option>
+                                <option value="geometry">Geometry</option>
+                                <option value="number-theory">Number Theory</option>
+                                <option value="applied">Applied Mathematics</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="level">Difficulty Level</label>
+                            <select id="level">
+                                <option value="">Select Level</option>
+                                <option value="bsc">B.Sc Level</option>
+                                <option value="msc">M.Sc Level</option>
+                                <option value="phd">Ph.D Level</option>
+                                <option value="research">Research Level</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="author">Author/Creator</label>
+                            <input type="text" id="author" placeholder="Your name or original author">
+                        </div>
+
+                        <button class="upload-btn">
+                            <i class="fas fa-cloud-upload-alt"></i>
+                            Upload Advanced Resource
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contributor Recognition Section -->
+    <section class="contributor-section" id="contributors">
+        <div class="container">
+            <div class="section-title">
+                <h2>Contributor Recognition</h2>
+                <p>Get recognized for your contributions to the mathematics community</p>
+            </div>
+
+            <div class="contributor-levels">
+                <div class="level-card bronze fade-in">
+                    <div class="level-icon">
+                        <i class="fas fa-seedling"></i>
+                    </div>
+                    <h3>Bronze Contributor</h3>
+                    <p>5+ contributions</p>
+                    <ul class="contribute-points" style="text-align: left;">
+                        <li><i class="fas fa-check"></i> Contributor badge</li>
+                        <li><i class="fas fa-check"></i> Basic analytics</li>
+                        <li><i class="fas fa-check"></i> Community recognition</li>
+                    </ul>
+                </div>
+
+                <div class="level-card silver fade-in">
+                    <div class="level-icon">
+                        <i class="fas fa-leaf"></i>
+                    </div>
+                    <h3>Silver Contributor</h3>
+                    <p>25+ contributions</p>
+                    <ul class="contribute-points" style="text-align: left;">
+                        <li><i class="fas fa-check"></i> All Bronze benefits</li>
+                        <li><i class="fas fa-check"></i> Featured on homepage</li>
+                        <li><i class="fas fa-check"></i> Early access to features</li>
+                    </ul>
+                </div>
+
+                <div class="level-card gold fade-in">
+                    <div class="level-icon">
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <h3>Gold Contributor</h3>
+                    <p>100+ contributions</p>
+                    <ul class="contribute-points" style="text-align: left;">
+                        <li><i class="fas fa-check"></i> All Silver benefits</li>
+                        <li><i class="fas fa-check"></i> Teaching opportunities</li>
+                        <li><i class="fas fa-check"></i> Mentorship role</li>
+                    </ul>
+                </div>
+
+                <div class="level-card platinum fade-in">
+                    <div class="level-icon">
+                        <i class="fas fa-crown"></i>
+                    </div>
+                    <h3>Platinum Contributor</h3>
+                    <p>500+ contributions</p>
+                    <ul class="contribute-points" style="text-align: left;">
+                        <li><i class="fas fa-check"></i> All Gold benefits</li>
+                        <li><i class="fas fa-check"></i> Advisory board position</li>
+                        <li><i class="fas fa-check"></i> Conference invitations</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div style="text-align: center; margin-top: 3rem;">
+                <a href="#" class="btn btn-contribute">
+                    <i class="fas fa-trophy"></i> View Contributor Hall of Fame
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Free Demo Lectures (Public) -->
+    <section id="demo-lectures" style="padding: 4rem 2rem; background: #fff;">
+        <div class="container" style="max-width: 1200px; margin: 0 auto;">
+            <div style="text-align: center; margin-bottom: 3rem;">
+                <h2 style="font-size: 2.5rem; color: var(--dark); margin-bottom: 1rem;">Free Demo Lectures</h2>
+                <p style="color: #666; max-width: 600px; margin: 0 auto;">Experience our teaching quality before you
+                    join. Watch these sample lectures on key mathematical concepts.</p>
+            </div>
+
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem;">
+                <!-- Video 1 -->
+                <div
+                    style="background: white; border-radius: 12px; overflow: hidden; box-shadow: 0 5px 15px rgba(0,0,0,0.05); transition: transform 0.3s;">
+                    <iframe width="100%" height="200" src="https://www.youtube.com/embed/Le-iyXYKyGY" title="Math Video"
+                        frameborder="0"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                        allowfullscreen></iframe>
+                    <div style="padding: 1.5rem;">
+                        <h4 style="margin: 0 0 0.5rem; color: var(--dark);">Introduction to Calculus</h4>
+                        <p style="font-size: 0.9rem; color: #666;">Dr. Sharma explains limits and continuity with
+                            real-world examples.</p>
+                    </div>
+                </div>
+
+                <!-- Video 2 -->
+                <div
+                    style="background: white; border-radius: 12px; overflow: hidden; box-shadow: 0 5px 15px rgba(0,0,0,0.05); transition: transform 0.3s;">
+                    <iframe width="100%" height="200" src="https://www.youtube.com/embed/BsyZfTh7g_M" title="Math Video"
+                        frameborder="0"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                        allowfullscreen></iframe>
+                    <div style="padding: 1.5rem;">
+                        <h4 style="margin: 0 0 0.5rem; color: var(--dark);">Vectors & 3D Geometry</h4>
+                        <p style="font-size: 0.9rem; color: #666;">Visualizing 3D space and understanding vector
+                            operations.</p>
+                    </div>
+                </div>
+
+                <!-- Video 3 -->
+                <div
+                    style="background: white; border-radius: 12px; overflow: hidden; box-shadow: 0 5px 15px rgba(0,0,0,0.05); transition: transform 0.3s;">
+                    <iframe width="100%" height="200" src="https://www.youtube.com/embed/KP4h3C7eW-g" title="Math Video"
+                        frameborder="0"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                        allowfullscreen></iframe>
+                    <div style="padding: 1.5rem;">
+                        <h4 style="margin: 0 0 0.5rem; color: var(--dark);">Probability Theory</h4>
+                        <p style="font-size: 0.9rem; color: #666;">Mastering permutations, combinations, and probability
+                            concepts.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div style="text-align: center; margin-top: 3rem;">
+                <button onclick="openAuthModal('register')" class="btn btn-primary"
+                    style="padding: 12px 30px; font-size: 1.1rem;">Get Full Access &rarr;</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h4>MathVidya</h4>
+                    <p>A community-driven platform for advancing mathematical knowledge globally. Free forever for
+                        everyone.</p>
+
+                    <div class="telegram-notification">
+                        <p><i class="fab fa-telegram"></i> <strong>Community Updates:</strong></p>
+                        <a href="https://t.me/mathvidya_updates" target="_blank">t.me/mathvidya_updates</a>
+                    </div>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Contribution</h4>
+                    <ul>
+                        <li><a href="#contribute">How to Contribute</a></li>
+                        <li><a href="#teach">Teach on Platform</a></li>
+                        <li><a href="#upload">Upload Resources</a></li>
+                        <li><a href="#contributors">Contributor Levels</a></li>
+                        <li><a href="#">Quality Guidelines</a></li>
+                        <li><a href="#">Verification Process</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Higher Education</h4>
+                    <ul>
+                        <li><a href="#">B.Sc Mathematics</a></li>
+                        <li><a href="#">M.Sc Mathematics</a></li>
+                        <li><a href="#">NET JRF Preparation</a></li>
+                        <li><a href="#">GATE Mathematics</a></li>
+                        <li><a href="#">Research Papers</a></li>
+                        <li><a href="#">University Syllabi</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Connect</h4>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-telegram"></i></a>
+                        <a href="#"><i class="fab fa-discord"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-github"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+
+                    <h4 style="margin-top: 2rem;">Contact for Partnerships</h4>
+                    <p>Email: partnerships@mathvidya.org</p>
+                    <p>For Institutional Support</p>
+                </div>
+            </div>
+
+            <div class="copyright">
+                <p>MathVidya &copy; 2023 | Free Mathematics Education Platform |
+                    <a href="#">Contribution Guidelines</a> |
+                    <a href="#">Privacy Policy</a> |
+                    <a href="#" onclick="openAdminPanel()">Admin Data Dashboard</a>
+                </p>
+                <p style="margin-top: 1rem;">Platform maintained by volunteer contributors worldwide</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Login/Register Modal -->
+    <div id="auth-modal"
+        style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 2000; align-items: center; justify-content: center;">
+        <div
+            style="background: white; padding: 2rem; border-radius: 12px; width: 90%; max-width: 400px; position: relative; animation: fadeInUp 0.3s ease;">
+            <button onclick="closeAuthModal()"
+                style="position: absolute; top: 10px; right: 10px; border: none; background: none; font-size: 1.5rem; cursor: pointer;">&times;</button>
+
+            <!-- Auth Modal -->
+            <div id="auth-modal" class="modal">
+                <div class="modal-content">
+                    <span class="close" onclick="closeAuthModal()">&times;</span>
+
+                    <!-- Login Form -->
+                    <div id="login-form" class="auth-form">
+                        <h2>Welcome Back</h2>
+
+                        <!-- Demo Credentials Info -->
+                        <div
+                            style="background: #f0f9ff; border-left: 4px solid var(--primary); padding: 10px; margin-bottom: 15px; border-radius: 6px;">
+                            <p style="font-size: 0.8rem; font-weight: 600; margin-bottom: 6px; color: var(--primary);">
+                                🔑 Demo Accounts:</p>
+                            <p style="font-size: 0.7rem; margin: 0; color: #666; line-height: 1.6;">
+                                <strong>Student:</strong> student@mathvidya.com / student123<br>
+                                <strong>Professor:</strong> professor@mathvidya.com / professor123<br>
+                                <strong>Admin:</strong> admin@mathvidya.com / admin123
+                            </p>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Email</label>
+                            <input type="email" id="login-email" placeholder="Enter your email">
+                        </div>
+                        <div class="form-group">
+                            <label>Password</label>
+                            <input type="password" id="login-password" placeholder="Enter your password">
+                        </div>
+
+                        <!-- OTP Section (Initially Hidden) -->
+                        <div id="login-otp-section" style="display: none;">
+                            <div class="form-group">
+                                <label>Enter OTP</label>
+                                <input type="text" id="login-otp" placeholder="6-digit code" maxlength="6">
+                                <p style="font-size: 0.85rem; color: #666; margin-top: 5px;">Check browser console for
+                                    OTP</p>
+                            </div>
+                            <button onclick="verifyLoginOTP()" class="btn btn-primary" style="width: 100%;">Verify &
+                                Login</button>
+                        </div>
+
+                        <!-- Login Button (Initially Visible) -->
+                        <div id="login-buttons">
+                            <button onclick="handleLogin()" class="btn btn-primary"
+                                style="width: 100%;">Continue</button>
+                        </div>
+
+                        <p style="margin-top: 1rem; text-align: center;">
+                            Don't have an account?
+                            <a href="#" onclick="toggleAuthForm()" style="color: var(--primary); font-weight: 600;">Sign
+                                Up</a>
+                        </p>
+                    </div>
+
+                    <!-- Registration Form -->
+                    <div id="register-form" class="auth-form" style="display: none;">
+                        <h2>Join MathVidya</h2>
+                        <div class="form-group">
+                            <label>Full Name</label>
+                            <input type="text" id="reg-name" placeholder="Your name">
+                        </div>
+                        <div class="form-group">
+                            <label>I am a...</label>
+                            <select id="reg-role"
+                                style="width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 8px;">
+                                <option value="student">Student</option>
+                                <option value="professor">Professor</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Email</label>
+                            <input type="email" id="reg-email" placeholder="your.email@example.com">
+                        </div>
+                        <div class="form-group">
+                            <label>Password</label>
+                            <input type="password" id="reg-password" placeholder="Create a strong password">
+                        </div>
+
+                        <!-- OTP Section for Registration -->
+                        <div id="otp-section" style="display: none;">
+                            <div class="form-group">
+                                <label>Enter OTP</label>
+                                <input type="text" id="reg-otp" placeholder="6-digit code" maxlength="6">
+                                <p style="font-size: 0.85rem; color: #666; margin-top: 5px;">Check browser console for
+                                    OTP</p>
+                            </div>
+                            <button onclick="verifyAndRegister()" class="btn btn-primary" style="width: 100%;">Verify &
+                                Register</button>
+                        </div>
+
+                        <!-- Registration Buttons -->
+                        <div id="reg-buttons">
+                            <button onclick="sendOTP()" class="btn btn-community" style="width: 100%;">Create
+                                Account</button>
+                        </div>
+
+                        <p style="margin-top: 1rem; text-align: center;">
+                            Already have an account?
+                            <a href="#" onclick="toggleAuthForm()"
+                                style="color: var(--primary); font-weight: 600;">Login</a>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Payment Gateway Modal -->
+        <div id="payment-modal"
+            style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.85); z-index: 3000; align-items: center; justify-content: center; backdrop-filter: blur(5px);">
+            <div
+                style="background: white; padding: 2rem; border-radius: 16px; width: 90%; max-width: 400px; text-align: center; position: relative; box-shadow: 0 10px 30px rgba(0,0,0,0.3);">
+                <button onclick="document.getElementById('payment-modal').style.display = 'none'"
+                    style="position: absolute; top: 15px; right: 15px; border: none; background: none; font-size: 1.5rem; cursor: pointer; color: #666;">&times;</button>
+
+                <div style="margin-bottom: 1.5rem;">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e1/UPI-Logo-vector.svg/1200px-UPI-Logo-vector.svg.png"
+                        alt="UPI" style="height: 30px; margin-bottom: 10px;">
+                    <h3 style="font-size: 1.2rem; color: var(--dark);">Suncorp Payment Gateway</h3>
+                </div>
+
+                <div
+                    style="background: #f8f9fa; padding: 1.5rem; border-radius: 12px; margin-bottom: 1.5rem; border: 2px dashed #ddd;">
+                    <p style="font-size: 0.9rem; color: #666; margin-bottom: 5px;">Step 1: Scan & Pay</p>
+                    <h2 id="pay-amount-display" style="font-size: 2rem; color: var(--dark); margin-bottom: 1rem;">₹500
+                    </h2>
+
+                    <div style="background: white; padding: 10px; display: inline-block; border-radius: 8px;">
+                        <img id="dynamic-qr" src="" style="width: 180px; height: 180px; display: block;"
+                            alt="Generating QR...">
+                    </div>
+
+                    <p style="font-size: 0.8rem; color: #666; margin-top: 10px;">UPI ID: <strong>mathvidya@upi</strong>
+                    </p>
+                </div>
+
+                <div style="text-align: left; margin-bottom: 1.5rem;">
+                    <p style="font-size: 0.9rem; color: #666; margin-bottom: 5px;">Step 2: Enter UPI Ref / UTR Number
+                    </p>
+                    <input type="text" id="utr-input" placeholder="e.g. 123456789012"
+                        style="width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 8px; font-size: 1rem;">
+                    <p style="font-size: 0.75rem; color: #999; margin-top: 5px;">*This is required for verification.</p>
+                </div>
+
+                <button onclick="submitUTR()" class="btn btn-primary"
+                    style="width: 100%; padding: 12px; font-size: 1rem;">
+                    <i class="fas fa-check-circle"></i> Submit for Verification
+                </button>
+            </div>
+        </div>
+        <script src="js/script.js"></script>
+</body>
+
+</html>

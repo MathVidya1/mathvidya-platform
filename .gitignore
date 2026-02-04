@@ -1,0 +1,13 @@
+# Dependencies
+node_modules/
+
+# Environment variables
+.env
+
+# Local Data (Don't upload real user data or demo data to public repo)
+data/
+uploads/
+
+# OS generated files
+.DS_Store
+Thumbs.db
